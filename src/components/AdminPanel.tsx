@@ -87,9 +87,7 @@ export const AdminPanel: React.FC<{ onSwitchToPassenger: () => void }> = ({
     telemetryHistory,
     auditLogs,
     config,
-    simulationRunning,
     getDashboardMetrics,
-    toggleSimulation,
     resetDemoData,
     createBus,
     updateBusStatus,
@@ -579,22 +577,14 @@ export const AdminPanel: React.FC<{ onSwitchToPassenger: () => void }> = ({
                 ))}
             </select>
           </div>
-          <div className="flex gap-1.5">
-            <button
-              type="button"
-              onClick={toggleSimulation}
-              className="flex-1 inline-flex h-8 items-center justify-center gap-1.5 rounded-xl border border-[#292D26]/12 bg-[#FFFDF8] text-[11px] font-bold text-[#292D26] hover:bg-[#E8C547]/25 cursor-pointer"
-            >
-              {simulationRunning ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
-              {simulationRunning ? 'Pausar frota' : 'Simular frota'}
-            </button>
+          <div className="flex">
             <button
               type="button"
               onClick={() => {
                 resetDemoData();
                 showToast('Base demonstrativa restaurada ao estado inicial.');
               }}
-              className="inline-flex h-8 items-center justify-center gap-1 rounded-xl border border-[#292D26]/12 bg-[#FFFDF8] px-2.5 text-[11px] font-semibold text-[#74766C] hover:text-[#292D26] cursor-pointer"
+              className="flex-1 inline-flex h-8 items-center justify-center gap-1 rounded-xl border border-[#292D26]/12 bg-[#FFFDF8] px-2.5 text-[11px] font-semibold text-[#74766C] hover:text-[#292D26] cursor-pointer"
               title="Restaurar dados demonstrativos"
             >
               <RotateCcw className="h-3 w-3" />

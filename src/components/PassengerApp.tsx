@@ -16,8 +16,6 @@ import {
   Megaphone,
   MessageSquarePlus,
   Navigation,
-  Pause,
-  Play,
   Route as RouteIcon,
   Search,
   Star,
@@ -86,11 +84,9 @@ export const PassengerApp: React.FC<{ onSwitchToAdmin: () => void }> = ({
     frequentDestinations,
     averageRating,
     ratingsCount,
-    simulationRunning,
     notifications,
     getArrivalsForStop,
     planTrips,
-    toggleSimulation,
     markAllNotificationsRead,
     addFavorite,
     removeFavorite,
@@ -517,14 +513,6 @@ export const PassengerApp: React.FC<{ onSwitchToAdmin: () => void }> = ({
                 >
                   <Accessibility className="h-4 w-4" />
                   Acessível (PCD)
-                </button>
-                <button
-                  type="button"
-                  onClick={toggleSimulation}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#292D26]/12 bg-[#FFFDF8] px-3.5 text-xs font-semibold text-[#292D26] hover:bg-[#F3EBDD] whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  {simulationRunning ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-                  {simulationRunning ? 'Pausar simulação' : 'Retomar simulação'}
                 </button>
               </div>
             </div>
