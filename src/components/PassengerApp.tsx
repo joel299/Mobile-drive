@@ -394,14 +394,14 @@ export const PassengerApp: React.FC<{ onSwitchToAdmin: () => void }> = ({
     <div className="min-h-screen bg-[#F3EBDD] text-[#292D26] pb-20 lg:pb-10">
       {/* Top Bar Contract (3 zones, single-line controls) */}
       <header className="sticky top-0 z-30 border-b border-[#292D26]/10 bg-[#F3EBDD]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 sm:gap-8 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex min-w-0 max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-8 sm:px-6">
           <button
             type="button"
             onClick={() => {
               setTab('home');
               setHomeMode('overview');
             }}
-            className="font-display text-lg font-bold tracking-tight text-[#292D26] whitespace-nowrap shrink-0 cursor-pointer"
+            className="min-w-0 truncate font-display text-base font-bold tracking-tight text-[#292D26] whitespace-nowrap shrink cursor-pointer sm:text-lg"
           >
             MobiliCidade Rio
           </button>
@@ -434,7 +434,7 @@ export const PassengerApp: React.FC<{ onSwitchToAdmin: () => void }> = ({
             ))}
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => {
@@ -454,9 +454,10 @@ export const PassengerApp: React.FC<{ onSwitchToAdmin: () => void }> = ({
             <button
               type="button"
               onClick={onSwitchToAdmin}
-              className="min-h-[40px] rounded-xl bg-[#E8C547] px-3.5 py-2 text-xs font-bold text-[#292D26] hover:bg-[#E8C547]/85 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="min-h-[40px] shrink-0 rounded-xl bg-[#E8C547] px-2.5 py-2 text-xs font-bold text-[#292D26] hover:bg-[#E8C547]/85 transition-colors whitespace-nowrap cursor-pointer sm:px-3.5"
             >
-              Painel Gestor (Demo)
+              <span className="sm:hidden">Gestor</span>
+              <span className="hidden sm:inline">Painel Gestor (Demo)</span>
             </button>
           </div>
         </div>
@@ -529,8 +530,8 @@ export const PassengerApp: React.FC<{ onSwitchToAdmin: () => void }> = ({
             </div>
 
             {/* Quick Favorites & Mode Switcher */}
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+            <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+              <div className="flex w-full min-w-0 items-center gap-1.5 overflow-x-auto pb-1 sm:w-auto">
                 <button
                   type="button"
                   onClick={() => setHomeMode('overview')}
@@ -567,7 +568,7 @@ export const PassengerApp: React.FC<{ onSwitchToAdmin: () => void }> = ({
               </div>
 
               {/* Quick Favorites Strip */}
-              <div className="flex items-center gap-1.5 overflow-x-auto">
+              <div className="flex w-full min-w-0 items-center gap-1.5 overflow-x-auto sm:w-auto">
                 <span className="text-xs text-[#74766C] whitespace-nowrap">Favoritos rápidos:</span>
                 {favorites.slice(0, 3).map((fav) => (
                   <button
@@ -667,9 +668,9 @@ export const PassengerApp: React.FC<{ onSwitchToAdmin: () => void }> = ({
             )}
 
             {/* Main Grid: OpenStreetMap + Contextual Right Column */}
-            <div className="grid gap-4 lg:grid-cols-12 items-start">
+            <div className="grid min-w-0 gap-4 lg:grid-cols-12 items-start">
               {/* Left 7/8 cols: Interactive OpenStreetMap */}
-              <div className="lg:col-span-7 xl:col-span-8 space-y-2.5">
+              <div className="min-w-0 lg:col-span-7 xl:col-span-8 space-y-2.5">
                 <TransitMap
                   center={mapCenter}
                   zoom={mapZoom}
@@ -703,7 +704,7 @@ export const PassengerApp: React.FC<{ onSwitchToAdmin: () => void }> = ({
                       setSelectedLine(ln);
                     }
                   }}
-                  className="h-[370px] sm:h-[480px] w-full shadow-sm"
+                  className="h-[370px] sm:h-[480px] w-full max-w-full shadow-sm"
                 />
 
                 <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#74766C]">
@@ -717,7 +718,7 @@ export const PassengerApp: React.FC<{ onSwitchToAdmin: () => void }> = ({
               </div>
 
               {/* Right 5/4 cols: Overview Arrivals & Nearby Stops OR Itineraries OR Stops Explorer */}
-              <div className="lg:col-span-5 xl:col-span-4 space-y-4">
+              <div className="min-w-0 lg:col-span-5 xl:col-span-4 space-y-4">
                 {homeMode === 'overview' && (
                   <>
                     {/* Próximas Chegadas no Ponto Selecionado */}
@@ -1151,8 +1152,8 @@ export const PassengerApp: React.FC<{ onSwitchToAdmin: () => void }> = ({
 
         {/* ==================== TAB 2: PLANEJAR VIAGEM ==================== */}
         {tab === 'plan' && (
-          <div className="grid gap-4 lg:grid-cols-12 items-start">
-            <div className="lg:col-span-5 space-y-4">
+          <div className="grid min-w-0 gap-4 lg:grid-cols-12 items-start">
+            <div className="min-w-0 lg:col-span-5 space-y-4">
               <form
                 onSubmit={handlePlanTrip}
                 className="rounded-2xl border border-[#292D26]/10 bg-[#FFFDF8] p-5 shadow-sm space-y-4"
@@ -1310,7 +1311,7 @@ export const PassengerApp: React.FC<{ onSwitchToAdmin: () => void }> = ({
               )}
             </div>
 
-            <div className="lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <TransitMap
                 center={mapCenter}
                 zoom={mapZoom}
@@ -1319,7 +1320,7 @@ export const PassengerApp: React.FC<{ onSwitchToAdmin: () => void }> = ({
                 buses={activeBuses}
                 userLocation={userLocation}
                 plannedTrip={selectedPlan}
-                className="h-[420px] lg:h-[600px] w-full shadow-sm"
+                className="h-[420px] lg:h-[600px] w-full max-w-full shadow-sm"
               />
             </div>
           </div>
@@ -1615,19 +1616,19 @@ export const PassengerApp: React.FC<{ onSwitchToAdmin: () => void }> = ({
             </div>
 
             {profileSection === 'account' && (
-              <div className="grid gap-4 md:grid-cols-2">
-                <div className="rounded-2xl border border-[#292D26]/10 bg-[#FFFDF8] p-5 shadow-sm space-y-4">
+              <div className="grid min-w-0 gap-4 md:grid-cols-2">
+                <div className="min-w-0 rounded-2xl border border-[#292D26]/10 bg-[#FFFDF8] p-5 shadow-sm space-y-4">
                   <h2 className="text-base font-bold text-[#292D26]">Preferências de Uso</h2>
                   <div className="space-y-2">
                     <label className="block text-xs font-semibold text-[#292D26]">
                       Nome de exibição
                     </label>
-                    <div className="flex gap-2">
+                    <div className="flex min-w-0 gap-2">
                       <input
                         type="text"
                         value={profileName}
                         onChange={(e) => setProfileName(e.target.value)}
-                        className="h-10 flex-1 rounded-xl border border-[#292D26]/15 bg-[#F3EBDD]/60 px-3 text-sm"
+                        className="h-10 w-full min-w-0 flex-1 rounded-xl border border-[#292D26]/15 bg-[#F3EBDD]/60 px-3 text-sm"
                       />
                       <button
                         type="button"
@@ -1680,7 +1681,7 @@ export const PassengerApp: React.FC<{ onSwitchToAdmin: () => void }> = ({
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-[#292D26]/10 bg-[#FFFDF8] p-5 shadow-sm space-y-2.5">
+                <div className="min-w-0 rounded-2xl border border-[#292D26]/10 bg-[#FFFDF8] p-5 shadow-sm space-y-2.5">
                   <h2 className="text-base font-bold text-[#292D26]">Preferências de Notificação</h2>
                   {(
                     [
@@ -1716,9 +1717,9 @@ export const PassengerApp: React.FC<{ onSwitchToAdmin: () => void }> = ({
             )}
 
             {profileSection === 'accessibility' && (
-              <div className="grid gap-4 md:grid-cols-2">
-                <div className="rounded-2xl border border-[#292D26]/10 bg-[#FFFDF8] p-5 shadow-sm space-y-3">
-                  <div className="flex items-center justify-between">
+              <div className="grid min-w-0 gap-4 md:grid-cols-2">
+                <div className="min-w-0 rounded-2xl border border-[#292D26]/10 bg-[#FFFDF8] p-5 shadow-sm space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="text-base font-bold text-[#292D26]">
                       Ônibus Adaptados em Circulação
                     </h2>
@@ -1729,7 +1730,7 @@ export const PassengerApp: React.FC<{ onSwitchToAdmin: () => void }> = ({
                         updatePreferences({ accessibilityNeeds: true });
                         setTab('home');
                       }}
-                      className="rounded-xl bg-[#A8D929] px-3 py-1.5 text-xs font-bold text-[#292D26] cursor-pointer"
+                      className="shrink-0 rounded-xl bg-[#A8D929] px-3 py-1.5 text-xs font-bold text-[#292D26] cursor-pointer"
                     >
                       Filtrar no mapa
                     </button>
@@ -1740,13 +1741,13 @@ export const PassengerApp: React.FC<{ onSwitchToAdmin: () => void }> = ({
                       .map((b) => (
                         <div
                           key={b.id}
-                          className="flex items-center justify-between rounded-xl border border-[#292D26]/10 bg-[#F3EBDD]/50 p-3 text-xs"
+                          className="flex items-center justify-between gap-2 rounded-xl border border-[#292D26]/10 bg-[#F3EBDD]/50 p-3 text-xs"
                         >
-                          <div>
-                            <p className="font-mono font-bold text-[#292D26]">
+                          <div className="min-w-0">
+                            <p className="truncate font-mono font-bold text-[#292D26]">
                               Veículo #{b.unitNumber} · {b.model}
                             </p>
-                            <p className="text-[#74766C]">
+                            <p className="truncate text-[#74766C]">
                               {b.activeLineCode
                                 ? `Em operação na Linha ${b.activeLineCode}`
                                 : `Status: ${b.status}`}
@@ -1758,7 +1759,7 @@ export const PassengerApp: React.FC<{ onSwitchToAdmin: () => void }> = ({
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-[#292D26]/10 bg-[#FFFDF8] p-5 shadow-sm space-y-3">
+                <div className="min-w-0 rounded-2xl border border-[#292D26]/10 bg-[#FFFDF8] p-5 shadow-sm space-y-3">
                   <h2 className="text-base font-bold text-[#292D26]">
                     Pontos de Ônibus Acessíveis ({stops.filter((s) => s.accessible).length}/
                     {stops.length})
@@ -1793,11 +1794,11 @@ export const PassengerApp: React.FC<{ onSwitchToAdmin: () => void }> = ({
             )}
 
             {profileSection === 'feedback' && (
-              <div className="grid gap-4 lg:grid-cols-12 items-start">
+              <div className="grid min-w-0 gap-4 lg:grid-cols-12 items-start">
                 {/* Complaint Form */}
                 <form
                   onSubmit={handleSubmitComplaint}
-                  className="lg:col-span-6 rounded-2xl border border-[#292D26]/10 bg-[#FFFDF8] p-5 shadow-sm space-y-3"
+                  className="min-w-0 lg:col-span-6 rounded-2xl border border-[#292D26]/10 bg-[#FFFDF8] p-5 shadow-sm space-y-3"
                 >
                   <h2 className="text-base font-bold text-[#292D26]">Registrar Reclamação</h2>
                   <div className="grid gap-3 sm:grid-cols-2">
@@ -1872,9 +1873,9 @@ export const PassengerApp: React.FC<{ onSwitchToAdmin: () => void }> = ({
                 {/* Rating Form */}
                 <form
                   onSubmit={handleSubmitRating}
-                  className="lg:col-span-6 rounded-2xl border border-[#292D26]/10 bg-[#FFFDF8] p-5 shadow-sm space-y-3"
+                  className="min-w-0 lg:col-span-6 rounded-2xl border border-[#292D26]/10 bg-[#FFFDF8] p-5 shadow-sm space-y-3"
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="text-base font-bold text-[#292D26]">
                       Avaliar Linha e Veículo
                     </h2>
@@ -1956,23 +1957,23 @@ export const PassengerApp: React.FC<{ onSwitchToAdmin: () => void }> = ({
                 </form>
 
                 {/* Simulated History of Requests & Protocol Lookup */}
-                <div className="lg:col-span-12 rounded-2xl border border-[#292D26]/10 bg-[#FFFDF8] p-5 shadow-sm space-y-3">
+                <div className="min-w-0 lg:col-span-12 rounded-2xl border border-[#292D26]/10 bg-[#FFFDF8] p-5 shadow-sm space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <h2 className="text-base font-bold text-[#292D26]">
                       Histórico de Solicitações e Avaliações ({complaints.length} protocolos ·{' '}
                       {ratings.length} avaliações)
                     </h2>
-                    <form onSubmit={handleTrackProtocol} className="flex gap-2">
+                    <form onSubmit={handleTrackProtocol} className="flex min-w-0 flex-1 gap-2 sm:flex-none">
                       <input
                         type="text"
                         value={trackProtocolInput}
                         onChange={(e) => setTrackProtocolInput(e.target.value)}
                         placeholder="Consultar protocolo..."
-                        className="h-9 rounded-xl border border-[#292D26]/15 bg-[#F3EBDD]/60 px-3 font-mono text-xs"
+                        className="h-9 w-full min-w-0 flex-1 rounded-xl border border-[#292D26]/15 bg-[#F3EBDD]/60 px-3 font-mono text-xs sm:max-w-[220px]"
                       />
                       <button
                         type="submit"
-                        className="h-9 rounded-xl bg-[#292D26] px-3 text-xs font-semibold text-[#FFFDF8] cursor-pointer"
+                        className="h-9 shrink-0 rounded-xl bg-[#292D26] px-3 text-xs font-semibold text-[#FFFDF8] cursor-pointer"
                       >
                         Buscar
                       </button>

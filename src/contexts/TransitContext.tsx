@@ -236,12 +236,20 @@ export const TransitProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const cursorsRef = useRef<Record<number, BusRouteCursor>>({});
   const lastVisitedRef = useRef<Record<number, number>>({});
   const tickCountRef = useRef<number>(0);
+  const simulationRunningRef = useRef<boolean>(simulationRunning);
 
-  // Real-time fleet simulation tick every 2.5 seconds
+  // Keep the clock's pause flag in sync without restarting the interval.
   useEffect(() => {
-    if (!simulationRunning) return;
+    simulationRunningRef.current = simulationRunning;
+  }, [simulationRunning]);
 
+  // Single real-time fleet clock (one interval for the whole provider lifetime).
+  // It is created once and only reads the pause flag on each tick, so pausing and
+  // resuming never recreates timers or resets the simulation progress, and
+  // navigating between screens (which keeps this provider mounted) never restarts it.
+  useEffect(() => {
     const timer = window.setInterval(() => {
+      if (!simulationRunningRef.current) return;
       tickCountRef.current += 1;
       setDb((prev) => {
         const next = stepFleetSimulation({
@@ -285,7 +293,7 @@ export const TransitProvider: React.FC<{ children: React.ReactNode }> = ({ child
     }, 2500);
 
     return () => window.clearInterval(timer);
-  }, [simulationRunning]);
+  }, []);
 
   const toggleSimulation = useCallback(() => {
     setSimulationRunning((r) => !r);

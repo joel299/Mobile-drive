@@ -409,9 +409,9 @@ export const TransitMap: React.FC<TransitMapProps> = ({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border border-[#292D26]/12 bg-[#EAE1CF] ${className}`}
+      className={`relative w-full max-w-full min-w-0 overflow-hidden rounded-2xl border border-[#292D26]/12 bg-[#EAE1CF] ${className}`}
     >
-      <div ref={containerRef} className="h-full w-full z-0" />
+      <div ref={containerRef} className="h-full w-full min-w-0 z-0" />
 
       {/* Clean Custom Map Controls */}
       <div className="absolute right-3 top-3 z-[400] flex flex-col gap-1.5">
